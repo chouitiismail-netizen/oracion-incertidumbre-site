@@ -20,21 +20,21 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://REPLACE_AFTER_VERCE
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "Oraciones para la tristeza - Consuelo, esperanza y paz para el corazón cansado",
-  description: "Oraciones y reflexiones para el desánimo, las lágrimas y el corazón cansado; para recibir consuelo, esperanza y una paz que sostiene.",
-  keywords: ["oraciones para la tristeza", "oración para el desánimo", "oración cuando estoy triste", "oraciones por consuelo", "oraciones para el corazón roto"],
+  title: "Oraciones para la incertidumbre - Confía en Dios cuando el futuro es incierto",
+  description: "Oraciones y reflexiones para confiar en Dios cuando el futuro es incierto, tomar decisiones con paz y soltar el control.",
+  keywords: ["oraciones para la incertidumbre", "confiar en dios", "oración para el futuro incierto", "soltar el control", "paz en la incertidumbre"],
   openGraph: {
-    title: "Oraciones para la tristeza",
-    description: "Oraciones y reflexiones para el desánimo, las lágrimas y el corazón cansado; para recibir consuelo, esperanza y una paz que sostiene.",
+    title: "Oraciones para la incertidumbre",
+    description: "Oraciones y reflexiones para confiar en Dios cuando el futuro es incierto, tomar decisiones con paz y soltar el control.",
     url: baseUrl,
-    siteName: "Oraciones para la tristeza",
+    siteName: "Oraciones para la incertidumbre",
     locale: "es_ES",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oraciones para la tristeza",
-    description: "Oraciones y reflexiones para el desánimo, las lágrimas y el corazón cansado; para recibir consuelo, esperanza y una paz que sostiene.",
+    title: "Oraciones para la incertidumbre",
+    description: "Oraciones y reflexiones para confiar en Dios cuando el futuro es incierto, tomar decisiones con paz y soltar el control.",
   },
 };
 

@@ -64,15 +64,15 @@ export default function HomeClient({ allPages }: HomeClientProps) {
     <div className="min-h-screen">
       {/* Hero Section */}
       <Hero
-        title="Oraciones de agradecimiento"
-        subtitle="Oraciones originales para dar gracias a Dios por la vida, la familia y las bendiciones; para cultivar un corazón agradecido cada día, incluso en tiempos difíciles"
-        ctaText="Comenzar a agradecer"
-        ctaHref={primaryPrayer ? `/${primaryPrayer.slug}` : '/oraciones-de-agradecimiento'}
+        title="Oraciones para la incertidumbre"
+        subtitle="Oraciones y reflexiones para confiar en Dios cuando el futuro es incierto, tomar decisiones con paz y soltar el control"
+        ctaText="Comenzar a confiar"
+        ctaHref={primaryPrayer ? `/${primaryPrayer.slug}` : '/oraciones-para-la-incertidumbre'}
       />
 
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-16">
-        {/* Encuentra paz interior Section */}
+        {/* Comienza aquí Section */}
         {!searchQuery && startHerePages.length > 0 && (
           <section>
             <div className="mb-8">
@@ -80,7 +80,7 @@ export default function HomeClient({ allPages }: HomeClientProps) {
                 Comienza aquí
               </h2>
               <p className="text-[var(--muted)]">
-                Oraciones esenciales para cultivar un corazón agradecido
+                Oraciones esenciales para confiar en Dios cuando el futuro es incierto
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -99,7 +99,7 @@ export default function HomeClient({ allPages }: HomeClientProps) {
                 Oraciones destacadas
               </h2>
               <p className="text-[var(--muted)]">
-                Profundiza en la gratitud por la salud, el trabajo y la provisión divina
+                Para tomar decisiones, vencer el miedo y entregar tus preocupaciones a Dios
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
