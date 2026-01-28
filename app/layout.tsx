@@ -16,7 +16,7 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://REPLACE_AFTER_VERCEL.vercel.app";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://oracion-incertidumbre-site.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -35,6 +35,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Oraciones para la incertidumbre",
     description: "Oraciones y reflexiones para confiar en Dios cuando el futuro es incierto, tomar decisiones con paz y soltar el control.",
+  },
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
+  manifest: "/manifest.json",
+  other: {
+    "theme-color": "#6b7280",
   },
 };
 

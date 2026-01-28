@@ -4,12 +4,14 @@ import type { Metadata } from 'next';
 import { getAllPages, getPageBySlug, getRelatedSpiritualPages } from '../../lib/content';
 import Container from '../../components/ui/Container';
 import Card from '../../components/ui/Card';
+import JsonLd from '../../components/JsonLd';
+import { generateArticleSchema, generateBreadcrumbSchema, generateWebPageSchema } from '../../lib/schema';
 
 export async function generateStaticParams() {
     return getAllPages().map((p) => ({ slug: p.slug }));
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://REPLACE_AFTER_VERCEL.vercel.app";
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://oracion-incertidumbre-site.vercel.app";
 
 export async function generateMetadata({
     params,
@@ -41,6 +43,11 @@ export async function generateMetadata({
             locale: "es_ES",
             type: "article",
         },
+        twitter: {
+            card: "summary_large_image",
+            title: page.metaTitle || page.title,
+            description: page.metaDescription,
+        },
     };
 }
 
@@ -62,7 +69,34 @@ export default async function ArticlePage({
     // Parse content sections
     const sections = parseContent(page.content);
 
+    // Generate JSON-LD schemas
+    const schemas = [];
+    if (isLegal) {
+        schemas.push(generateWebPageSchema({
+            title: page.title,
+            description: page.metaDescription,
+            slug: page.slug,
+            updatedAt: page.updatedAt,
+        }));
+    } else {
+        schemas.push(generateArticleSchema({
+            title: page.title,
+            description: page.metaDescription,
+            slug: page.slug,
+            publishedAt: page.publishedAt,
+            updatedAt: page.updatedAt,
+            keywords: page.keywords,
+        }));
+        schemas.push(generateBreadcrumbSchema([
+            { name: "Inicio", url: baseUrl },
+            { name: page.category.charAt(0).toUpperCase() + page.category.slice(1), url: baseUrl },
+            { name: page.title, url: `${baseUrl}/${page.slug}` },
+        ]));
+    }
+
     return (
+        <>
+        <JsonLd data={schemas} />
         <div className="min-h-screen pb-8">
             <Container maxWidth="md" className="pt-6 space-y-6">
                 {/* Breadcrumb - only for spiritual pages */}
@@ -159,6 +193,7 @@ export default async function ArticlePage({
                 </div>
             </Container>
         </div>
+        </>
     );
 }
 
